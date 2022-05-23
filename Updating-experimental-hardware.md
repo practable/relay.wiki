@@ -40,7 +40,8 @@ The tokens are not readable in their current form, but can be inspected with cod
 
 
 To connect to your experiments, install `shellrelay` executable, put it on your path, and run the supplied script e.g.
-`$ ./shellconnect.sh spin38-41.tokens`
+```
+$ ./shellconnect.sh spin38-41.tokens
 49156 https://shell-access.practable.io/shell/spin38
 49157 https://shell-access.practable.io/shell/spin39
 49163 https://shell-access.practable.io/shell/spin40
@@ -50,9 +51,11 @@ To connect to your experiments, install `shellrelay` executable, put it on your 
 Ports are assigned to free ports in the private range, so if you are running multiple versions of this on different token files, you can always get free ports, so check the port numbers each time you start the script to make sure you are connecting to the correct ones - they are not fixed like with the previous client (risk of clashing if you had multiple token sets and wanted to run the script with several different token scripts)
 
 To connect, you then issue an `ssh` command to localhost, at the port listed above, e.g.
+
 ```
 $ ssh your-user@localhost -p 49156
 ```
+
 You may also need to be supplied with certificates for `ssh` authentication - this is site-dependent.
 
 If your connections hang at any point, just issue `pkill shellrelay` and re-run the connection script. At present the connection cannot handle piping long files so tends to quit during ansible jobs. Aim to get as much of the automated work done before deploying the experiments! For now, deployed experiments can be manually administered via this procedure.
